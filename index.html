@@ -15,14 +15,19 @@
   header h1{font-size:19px;margin:0 0 4px;}
   header p{margin:0;font-size:12px;opacity:.92}
   main{max-width:860px;margin:0 auto;padding:10px 10px 40px;}
+  .datetabswrap{position:relative;}
   .datetabs{display:flex;gap:6px;overflow-x:auto;padding:8px 2px;scrollbar-width:thin;}
+  .scrollmark{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:rgba(34,48,58,.55);color:#fff;font-size:12px;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:2;}
+  .scrollmark.left{left:2px;}
+  .scrollmark.right{right:2px;}
+  .scrollmark.show{display:flex;}
   .datetab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;cursor:pointer;text-align:center;min-width:64px;}
   .datetab .d{font-size:13px;font-weight:600;display:block;}
   .datetab .w{font-size:11px;color:var(--sub);display:flex;align-items:center;gap:3px;justify-content:center;}
   .datetab.active{border-color:var(--accent);background:var(--accent2);box-shadow:0 0 0 1px var(--accent) inset;}
   .tabicon{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;flex:0 0 auto;}
-  .factabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;}
-  .factab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);}
+  .factabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 2px 8px;}
+  .factab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:12px 4px;cursor:pointer;font-size:1.1rem;font-weight:600;color:var(--ink);text-align:center;min-width:0;}
   .factab.active{border-color:var(--accent);background:var(--accent2);box-shadow:0 0 0 1px var(--accent) inset;color:var(--accent);}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;}
   .card h2{font-size:16px;margin:0 0 2px;}
@@ -61,7 +66,7 @@
   <p>天気・風・潮位・水温（予測）を開くたびに最新の公開データから取得して表示します。</p>
 </header>
 <main>
-  <div class="datetabs" id="datetabs"><div class="loading">読み込み中…</div></div>
+  <div class="datetabswrap"><div class="datetabs" id="datetabs"><div class="loading">読み込み中…</div></div><span class="scrollmark left" id="markL" aria-hidden="true">◀</span><span class="scrollmark right" id="markR" aria-hidden="true">▶</span></div>
   <div class="factabs" id="factabs"></div>
   <div class="card" id="windcard" style="display:none">
     <h2>この日の最大風速（選択中の施設）</h2>
@@ -502,6 +507,19 @@ function renderTabs(){
     b.addEventListener("click", function(){ state.sel = +b.dataset.i; renderAll(); });
   });
 }
+/* date-tab scroll indicators: ◀ only when scrollable left, ▶ only when scrollable right */
+let markRaf = 0;
+function updateScrollMarks(){
+  const el = document.getElementById("datetabs");
+  const L = document.getElementById("markL"), R = document.getElementById("markR");
+  if(!el || !L || !R) return;
+  L.classList.toggle("show", el.scrollLeft > 1);
+  R.classList.toggle("show", el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+}
+function scheduleMarkUpdate(){
+  if(markRaf) return;
+  markRaf = requestAnimationFrame(function(){ markRaf = 0; updateScrollMarks(); });
+}
 function renderFacTabs(){
   const el = document.getElementById("factabs");
   el.innerHTML = FACILITIES.map(function(f){
@@ -632,12 +650,15 @@ async function renderAll(){
   const yr = yRangeFor(dt);
   const fac = FACILITIES.find(f=>f.id===state.facSel) || FACILITIES[0];
   wrap.innerHTML = renderFacility(fac, dt, per, yr);
+  scheduleMarkUpdate();
   if(!per){
     await loadTide(dt);
     if(state.dates[state.sel]===dt) renderAll();
   }
 }
 async function init(){
+  document.getElementById("datetabs").addEventListener("scroll", scheduleMarkUpdate, {passive:true});
+  window.addEventListener("resize", scheduleMarkUpdate);
   renderAll();
   await Promise.all([loadJma()].concat(FACILITIES.map(async f=>{ await loadWx(f); await loadSst(f); })));
   renderAll();
