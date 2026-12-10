@@ -6,43 +6,46 @@
 <title>釣り情報（磯子・大黒・本牧・東扇島）</title>
 <style>
   :root{
-    --ink:#22303a; --sub:#5b6b76; --line:#d9e2e8; --bg:#f4f8fa; --card:#ffffff;
-    --accent:#0b6fa4; --accent2:#e8f3f9;
+    --ink:#111827; --sub:#6B7280; --line:#E5E7EB; --bg:#ffffff; --card:#ffffff;
+    --accent:#2563EB; --accent2:#EFF6FF;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--ink);}
-  header{background:linear-gradient(135deg,#0b6fa4,#0a8bb5);color:#fff;padding:16px 14px 12px;}
-  header h1{font-size:19px;margin:0 0 4px;}
-  header p{margin:0;font-size:12px;opacity:.92}
-  main{max-width:860px;margin:0 auto;padding:10px 10px 40px;}
-  .datetabswrap{position:relative;}
-  .datetabs{display:flex;gap:6px;overflow-x:auto;padding:8px 2px;scrollbar-width:thin;}
-  .scrollmark{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:rgba(34,48,58,.55);color:#fff;font-size:12px;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:2;}
+  html,body{height:100%}
+  body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100dvh;overflow:hidden;}
+  .topfixed{flex:0 0 auto;background:#fff;z-index:10;}
+  header{background:#111827;color:#fff;padding:12px 14px 10px;}
+  header h1{font-size:18px;margin:0 0 2px;font-weight:700;}
+  header p{margin:0;font-size:11px;opacity:.82}
+  .scrollarea{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+  main{max-width:860px;margin:0 auto;padding:0 0 24px;}
+  .datetabswrap{position:relative;max-width:860px;margin:0 auto;}
+  .datetabs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;scrollbar-width:thin;background:#fff;}
+  .scrollmark{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:rgba(17,24,39,.55);color:#fff;font-size:12px;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:2;}
   .scrollmark.left{left:2px;}
   .scrollmark.right{right:2px;}
   .scrollmark.show{display:flex;}
-  .datetab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 10px;cursor:pointer;text-align:center;min-width:64px;}
+  .datetab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;text-align:center;min-width:64px;color:var(--ink);}
   .datetab .d{font-size:13px;font-weight:600;display:block;}
   .datetab .w{font-size:11px;color:var(--sub);display:flex;align-items:center;gap:3px;justify-content:center;}
-  .datetab.active{border-color:var(--accent);background:var(--accent2);box-shadow:0 0 0 1px var(--accent) inset;}
+  .datetab.active{border-color:var(--accent);background:var(--accent2);}
   .tabicon{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;flex:0 0 auto;}
-  .factabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 2px 8px;}
-  .factab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:12px 4px;cursor:pointer;font-size:1.1rem;font-weight:600;color:var(--ink);text-align:center;min-width:0;}
-  .factab.active{border-color:var(--accent);background:var(--accent2);box-shadow:0 0 0 1px var(--accent) inset;color:var(--accent);}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;}
+  .factabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0 4px;background:#fff;border-bottom:1px solid var(--line);max-width:860px;margin:0 auto;}
+  .factab{border:none;border-bottom:3px solid transparent;background:transparent;border-radius:0;padding:11px 4px 9px;cursor:pointer;font-size:1.05rem;font-weight:600;color:var(--sub);text-align:center;min-width:0;margin-bottom:-1px;}
+  .factab.active{border-bottom-color:var(--accent);background:transparent;color:var(--accent);}
+  .card{background:#fff;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:14px 12px;margin:0;}
   .card h2{font-size:16px;margin:0 0 2px;}
   .card .meta{font-size:12px;color:var(--sub);margin-bottom:8px;line-height:1.6;}
   .tideboxes{display:flex;gap:8px;margin:8px 0;}
-  .tidebox{flex:1 1 0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0;}
+  .tidebox{flex:1 1 0;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;background:#F9FAFB;}
   .tidebox .ttl{font-size:12px;font-weight:700;margin-bottom:4px;}
-  .tidebox.hi .ttl{color:#c62828;} .tidebox.lo .ttl{color:#1565c0;}
+  .tidebox.hi .ttl{color:#DC2626;} .tidebox.lo .ttl{color:#2563EB;}
   .tidebox .ev{display:flex;justify-content:space-between;font-size:14px;padding:1px 0;font-variant-numeric:tabular-nums;}
   .tidebox .none{font-size:12px;color:var(--sub);}
   .links{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
-  .links a{font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:4px 10px;text-decoration:none;background:#fff;}
+  .links a{font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:4px 10px;text-decoration:none;background:#fff;}
   table.hours{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;}
   table.hours th{font-size:11px;color:var(--sub);font-weight:600;text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap;}
-  table.hours td{padding:5px 6px;border-bottom:1px solid #eef3f6;white-space:nowrap;vertical-align:middle;}
+  table.hours td{padding:5px 6px;border-bottom:1px solid #F3F4F6;white-space:nowrap;vertical-align:middle;}
   .wxcell{display:flex;align-items:center;gap:4px;}
   .lvl{font-weight:700;font-size:12px;}
   .reason{font-size:11px;color:var(--sub);display:block;}
@@ -50,24 +53,27 @@
   .graphwrap svg{width:100%;height:auto;display:block;}
   .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--sub);margin:6px 0 0;}
   .legend .item{display:flex;align-items:center;gap:4px;}
-  .err{background:#fdecea;border:1px solid #f3b8b1;color:#8e241c;border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0;}
+  .err{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0;}
   .loading{color:var(--sub);font-size:13px;padding:10px 2px;}
   .windsum{font-size:13px;}
-  .windsum .row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #eef3f6;}
+  .windsum .row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #F3F4F6;}
   .windsum .row:last-child{border-bottom:none;}
   .windsum .fname{font-weight:700;min-width:3.2em;}
-  footer{max-width:860px;margin:0 auto;padding:0 12px 30px;font-size:11px;color:var(--sub);line-height:1.7;}
+  footer{max-width:860px;margin:0 auto;padding:14px 12px 30px;font-size:11px;color:var(--sub);line-height:1.7;}
   .scrollx{overflow-x:auto;}
 </style>
 </head>
 <body>
+<div class="topfixed">
 <header>
   <h1>🎣 釣り情報（磯子・大黒・本牧・東扇島）</h1>
   <p>天気・風・潮位・水温（予測）を開くたびに最新の公開データから取得して表示します。</p>
 </header>
-<main>
   <div class="datetabswrap"><div class="datetabs" id="datetabs"><div class="loading">読み込み中…</div></div><span class="scrollmark left" id="markL" aria-hidden="true">◀</span><span class="scrollmark right" id="markR" aria-hidden="true">▶</span></div>
   <div class="factabs" id="factabs"></div>
+</div>
+<div class="scrollarea">
+<main>
   <div class="card" id="windcard" style="display:none">
     <h2>この日の最大風速（選択中の施設）</h2>
     <div class="meta">営業時間内（東扇島は24時間）の最大値です。</div>
@@ -78,6 +84,7 @@
 <footer>
   <div>データ出典：天気・風・水温（予測）= Open-Meteo、日付タブの天気と降水確率 = 気象庁（神奈川県東部）、潮位 = tide736（潮位表基準港の推算値）。水温は予測値です。食い気の目安は日の出・日の入り（マヅメ）と潮の動きから機械的に判定した一般的な目安であり、実際の釣果を保証するものではありません。営業時間は公式サイトの案内に基づきますが、荒天・イベント等で変わることがあります。釣果・お知らせの最新情報は各施設の公式ページでご確認ください。</div>
 </footer>
+</div>
 <script>
 "use strict";
 /*
